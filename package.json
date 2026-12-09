@@ -1,0 +1,14 @@
+{
+  "name": "daily-arcade",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "music:sync": "node games/track-hunt/sync-musicbrainz.mjs",
+    "music:add": "node games/track-hunt/add-song.mjs"
+  }
+}

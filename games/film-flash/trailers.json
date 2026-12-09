@@ -1,0 +1,43 @@
+[
+  {
+    "asset": "a1",
+    "title": "Dr. Strangelove",
+    "year": 1964,
+    "aliases": [
+      "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+      "Doctor Strangelove"
+    ],
+    "lastStart": 65,
+    "source": "https://commons.wikimedia.org/wiki/File:Dr_Strangelove_-_Official_Trailer.webm"
+  },
+  {
+    "asset": "a2",
+    "title": "Night of the Living Dead",
+    "year": 1968,
+    "aliases": [
+      "Night of the Living Dead (1968)"
+    ],
+    "lastStart": 65,
+    "source": "https://commons.wikimedia.org/wiki/File:Night_Of_The_Living_Dead_(1968)_-_trailer.webm"
+  },
+  {
+    "asset": "a3",
+    "title": "Exodus",
+    "year": 1960,
+    "aliases": [
+      "Exodus (1960)"
+    ],
+    "lastStart": 65,
+    "source": "https://commons.wikimedia.org/wiki/File:Exodus_Theatrical_Trailer_(1960).webm"
+  },
+  {
+    "asset": "a4",
+    "title": "Grand Hotel",
+    "year": 1932,
+    "aliases": [
+      "Grand Hotel (1932)"
+    ],
+    "lastStart": 65,
+    "source": "https://commons.wikimedia.org/wiki/File:Grand_Hotel_(1932)_-_Trailer.webm"
+  }
+]

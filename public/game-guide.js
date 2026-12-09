@@ -1,0 +1,19 @@
+export const guides={
+  'word-of-the-day':'Enter an English five-letter word. Green means the letter is in the right spot, yellow means it belongs elsewhere, and red means it has no available match. You get six guesses.',
+  'pokedex-quest':'Compare type, generation, region, height and weight after each guess. Green is an exact match. Yellow is a shared type, one generation or region away, within 0.1 m, or within 2 kg. Red is farther away. Higher and Lower tell you which way to look.',
+  'cover-or-original':'Each pair contains two recordings of the same song. Pick the version that was released to the public first, even if the other version is better known. Each correct answer earns one point.',
+  'hit-timeline':'Each turn gives you a new song. Pick a slot before, between or after the tracks already placed. After you answer, the song moves to the correct slot and its release year appears.',
+  'soundtrack-detective':'Read the song title and artist and pick the film that used it. A correct answer earns two points, or one if you used the hint. Links to the songs and sources appear after the round.',
+  'border-route':'Type the next country after the blue starting point. Difficulty counts the countries between the start and the destination. When you reach a country bordering the purple destination, the final crossing is added for you. Green takes you closer to the destination, yellow is a valid detour and red means the countries do not share a land border. Any completed route earns 100 points.',
+  'club-career':'Guess the footballer from their senior club career. The first clue shows one club. Each skip or wrong guess reveals another detail. Earlier correct guesses earn more points.',
+  'film-flash':'Guess the film from trailer clips of 0.5, 2, 5 and 10 seconds. Each clip starts at the same spot. An incorrect guess or Skip unlocks the next clip.',
+  'price-drop':'Guess the documented US launch price in dollars, before tax. Higher or Lower tells you which way to adjust. A guess within 5% counts as correct. You have five attempts.',
+  'trivia-trap':'You start with 100 points. Choose a wager from 0 to 20 before answering each question. Correct answers add that amount to your score. Incorrect answers subtract it.',
+  'which-came-first':'Choose which event happened earlier. The question specifies the exact milestone, such as a launch or first public release. You get one point for each correct answer.',
+  'code-breaker':'Guess all four digits in order within eight turns. Green means the digit and position are correct. Yellow means the digit belongs elsewhere. Red means there is no available match for that digit.',
+  'letter-ladder':'Change exactly one letter per move to reach the goal. The word length stays the same and each step must be an English word. The table compares each word with the goal. Green letters are in the right spot, yellow letters belong elsewhere and red letters have no match. Make as many moves as you need or undo the last one.',
+  'number-rush':'Use any subset of the number tiles and the operations you need. Each tile can be used once. After a calculation the result is ready in the input, so you can continue by typing an operator and a number. Choose Start over to restore all tiles.',
+  'sudoku-sprint':'Fill each row, column and outlined box with every digit once. Select an empty cell and type or use the keypad. Pencil marks record possible digits without filling the cell.',
+  'word-groups':'Pick four words that share a connection. Correct groups lock in. You may make four mistakes. One away means three selected words belong together. The hint reveals a category without showing its words.',
+  'daily-dash':'The square moves automatically. Press Space, ↑ or tap the playfield to jump. Holding jump makes the arc higher and repeats the jump when you land. Jump over spikes, land on blocks and use yellow launch pads.'
+};

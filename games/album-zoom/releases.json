@@ -1,0 +1,359 @@
+[
+  [
+    "Abbey Road",
+    "The Beatles",
+    1969,
+    "Come Together",
+    "Here Comes the Sun"
+  ],
+  [
+    "Sgt. Pepper's Lonely Hearts Club Band",
+    "The Beatles",
+    1967,
+    "Lucy in the Sky with Diamonds",
+    "A Day in the Life"
+  ],
+  [
+    "Let It Be",
+    "The Beatles",
+    1970,
+    "Get Back",
+    "Across the Universe"
+  ],
+  [
+    "Rubber Soul",
+    "The Beatles",
+    1965,
+    "Norwegian Wood",
+    "In My Life"
+  ],
+  [
+    "Revolver",
+    "The Beatles",
+    1966,
+    "Eleanor Rigby",
+    "Tomorrow Never Knows"
+  ],
+  [
+    "Thriller",
+    "Michael Jackson",
+    1982,
+    "Billie Jean",
+    "Beat It"
+  ],
+  [
+    "Bad",
+    "Michael Jackson",
+    1987,
+    "Smooth Criminal",
+    "Man in the Mirror"
+  ],
+  [
+    "Off the Wall",
+    "Michael Jackson",
+    1979,
+    "Rock with You",
+    "Don't Stop 'Til You Get Enough"
+  ],
+  [
+    "Dangerous",
+    "Michael Jackson",
+    1991,
+    "Black or White",
+    "Remember the Time"
+  ],
+  [
+    "A Night at the Opera",
+    "Queen",
+    1975,
+    "You're My Best Friend",
+    "Bohemian Rhapsody"
+  ],
+  [
+    "News of the World",
+    "Queen",
+    1977,
+    "We Will Rock You",
+    "We Are the Champions"
+  ],
+  [
+    "The Game",
+    "Queen",
+    1980,
+    "Crazy Little Thing Called Love",
+    "Another One Bites the Dust"
+  ],
+  [
+    "The Dark Side of the Moon",
+    "Pink Floyd",
+    1973,
+    "Time",
+    "Money"
+  ],
+  [
+    "The Wall",
+    "Pink Floyd",
+    1979,
+    "Comfortably Numb",
+    "Another Brick in the Wall, Part 2"
+  ],
+  [
+    "Rumours",
+    "Fleetwood Mac",
+    1977,
+    "Dreams",
+    "Go Your Own Way"
+  ],
+  [
+    "Born in the U.S.A.",
+    "Bruce Springsteen",
+    1984,
+    "Dancing in the Dark",
+    "Glory Days"
+  ],
+  [
+    "Nevermind",
+    "Nirvana",
+    1991,
+    "Come as You Are",
+    "Smells Like Teen Spirit"
+  ],
+  [
+    "In Utero",
+    "Nirvana",
+    1993,
+    "Heart-Shaped Box",
+    "All Apologies"
+  ],
+  [
+    "Appetite for Destruction",
+    "Guns N' Roses",
+    1987,
+    "Welcome to the Jungle",
+    "Paradise City"
+  ],
+  [
+    "Slippery When Wet",
+    "Bon Jovi",
+    1986,
+    "You Give Love a Bad Name",
+    "Livin' on a Prayer"
+  ],
+  [
+    "The Joshua Tree",
+    "U2",
+    1987,
+    "With or Without You",
+    "Where the Streets Have No Name"
+  ],
+  [
+    "Purple Rain",
+    "Prince and the Revolution",
+    1984,
+    "When Doves Cry",
+    "Let's Go Crazy"
+  ],
+  [
+    "Like a Prayer",
+    "Madonna",
+    1989,
+    "Express Yourself",
+    "Cherish"
+  ],
+  [
+    "Hunting High and Low",
+    "a-ha",
+    1985,
+    "Take On Me",
+    "The Sun Always Shines on T.V."
+  ],
+  [
+    "(What's the Story) Morning Glory?",
+    "Oasis",
+    1995,
+    "Wonderwall",
+    "Don't Look Back in Anger"
+  ],
+  [
+    "Hybrid Theory",
+    "Linkin Park",
+    2000,
+    "In the End",
+    "Crawling"
+  ],
+  [
+    "Meteora",
+    "Linkin Park",
+    2003,
+    "Numb",
+    "Somewhere I Belong"
+  ],
+  [
+    "American Idiot",
+    "Green Day",
+    2004,
+    "Boulevard of Broken Dreams",
+    "Wake Me Up When September Ends"
+  ],
+  [
+    "Californication",
+    "Red Hot Chili Peppers",
+    1999,
+    "Scar Tissue",
+    "Otherside"
+  ],
+  [
+    "A Rush of Blood to the Head",
+    "Coldplay",
+    2002,
+    "Clocks",
+    "The Scientist"
+  ],
+  [
+    "Parachutes",
+    "Coldplay",
+    2000,
+    "Yellow",
+    "Trouble"
+  ],
+  [
+    "Viva la Vida or Death and All His Friends",
+    "Coldplay",
+    2008,
+    "Viva la Vida",
+    "Violet Hill"
+  ],
+  [
+    "21",
+    "Adele",
+    2011,
+    "Rolling in the Deep",
+    "Someone Like You"
+  ],
+  [
+    "25",
+    "Adele",
+    2015,
+    "Hello",
+    "When We Were Young"
+  ],
+  [
+    "1989",
+    "Taylor Swift",
+    2014,
+    "Blank Space",
+    "Shake It Off"
+  ],
+  [
+    "Red",
+    "Taylor Swift",
+    2012,
+    "I Knew You Were Trouble",
+    "We Are Never Ever Getting Back Together"
+  ],
+  [
+    "Midnights",
+    "Taylor Swift",
+    2022,
+    "Anti-Hero",
+    "Lavender Haze"
+  ],
+  [
+    "Future Nostalgia",
+    "Dua Lipa",
+    2020,
+    "Don't Start Now",
+    "Levitating"
+  ],
+  [
+    "After Hours",
+    "The Weeknd",
+    2020,
+    "Blinding Lights",
+    "Save Your Tears"
+  ],
+  [
+    "Starboy",
+    "The Weeknd",
+    2016,
+    "I Feel It Coming",
+    "Die for You"
+  ],
+  [
+    "÷",
+    "Ed Sheeran",
+    2017,
+    "Shape of You",
+    "Perfect"
+  ],
+  [
+    "×",
+    "Ed Sheeran",
+    2014,
+    "Thinking Out Loud",
+    "Photograph"
+  ],
+  [
+    "Teenage Dream",
+    "Katy Perry",
+    2010,
+    "Firework",
+    "California Gurls"
+  ],
+  [
+    "PRISM",
+    "Katy Perry",
+    2013,
+    "Roar",
+    "Dark Horse"
+  ],
+  [
+    "The Fame",
+    "Lady Gaga",
+    2008,
+    "Poker Face",
+    "Just Dance"
+  ],
+  [
+    "The Fame Monster",
+    "Lady Gaga",
+    2009,
+    "Bad Romance",
+    "Telephone"
+  ],
+  [
+    "Random Access Memories",
+    "Daft Punk",
+    2013,
+    "Get Lucky",
+    "Instant Crush"
+  ],
+  [
+    "Discovery",
+    "Daft Punk",
+    2001,
+    "One More Time",
+    "Harder, Better, Faster, Stronger"
+  ],
+  [
+    "Speakerboxxx/The Love Below",
+    "Outkast",
+    2003,
+    "Hey Ya!",
+    "The Way You Move"
+  ],
+  [
+    "The Eminem Show",
+    "Eminem",
+    2002,
+    "Without Me",
+    "Cleanin' Out My Closet"
+  ],
+  [
+    "The Marshall Mathers LP",
+    "Eminem",
+    2000,
+    "Stan",
+    "The Real Slim Shady"
+  ]
+]

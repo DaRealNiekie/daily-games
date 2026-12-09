@@ -1,0 +1,282 @@
+[
+  [
+    "What is the capital of Canada?",
+    "Ottawa",
+    "Toronto",
+    "Vancouver",
+    "Montreal"
+  ],
+  [
+    "Which ocean is the largest by area?",
+    "Pacific",
+    "Atlantic",
+    "Indian",
+    "Arctic"
+  ],
+  [
+    "How many sides does a hexagon have?",
+    "Six",
+    "Five",
+    "Seven",
+    "Eight"
+  ],
+  [
+    "Which country hosted the 2016 Summer Olympics?",
+    "Brazil",
+    "Japan",
+    "Greece",
+    "China"
+  ],
+  [
+    "What is the chemical symbol for iron?",
+    "Fe",
+    "Ir",
+    "I",
+    "In"
+  ],
+  [
+    "Which planet is closest to the Sun?",
+    "Mercury",
+    "Venus",
+    "Earth",
+    "Mars"
+  ],
+  [
+    "Who wrote Pride and Prejudice?",
+    "Jane Austen",
+    "Mary Shelley",
+    "Charlotte Brontë",
+    "Emily Dickinson"
+  ],
+  [
+    "Which organ pumps blood around the human body?",
+    "Heart",
+    "Liver",
+    "Stomach",
+    "Lungs"
+  ],
+  [
+    "In which country is Machu Picchu?",
+    "Peru",
+    "Chile",
+    "Mexico",
+    "Ecuador"
+  ],
+  [
+    "Which instrument usually has 88 keys?",
+    "Piano",
+    "Violin",
+    "Clarinet",
+    "Trumpet"
+  ],
+  [
+    "Which animal is the largest living land animal?",
+    "African bush elephant",
+    "Hippopotamus",
+    "Giraffe",
+    "White rhinoceros"
+  ],
+  [
+    "Which scientist formulated the three laws of motion?",
+    "Isaac Newton",
+    "Galileo Galilei",
+    "Albert Einstein",
+    "Niels Bohr"
+  ],
+  [
+    "What number does the Roman numeral L represent?",
+    "50",
+    "10",
+    "100",
+    "500"
+  ],
+  [
+    "Which country is home to the city of Kyoto?",
+    "Japan",
+    "China",
+    "South Korea",
+    "Vietnam"
+  ],
+  [
+    "Which country won the 2010 men's FIFA World Cup?",
+    "Spain",
+    "Netherlands",
+    "Germany",
+    "Brazil"
+  ],
+  [
+    "Which author wrote The Hobbit?",
+    "J. R. R. Tolkien",
+    "C. S. Lewis",
+    "Roald Dahl",
+    "Philip Pullman"
+  ],
+  [
+    "What is the main gas in Earth’s atmosphere?",
+    "Nitrogen",
+    "Oxygen",
+    "Carbon dioxide",
+    "Hydrogen"
+  ],
+  [
+    "Which mountain is highest above sea level?",
+    "Mount Everest",
+    "K2",
+    "Denali",
+    "Kilimanjaro"
+  ],
+  [
+    "How many players per team start a standard basketball game on the court?",
+    "Five",
+    "Four",
+    "Six",
+    "Seven"
+  ],
+  [
+    "Which European city contains the Colosseum?",
+    "Rome",
+    "Athens",
+    "Paris",
+    "Madrid"
+  ],
+  [
+    "In which sport do the players contest the Stanley Cup?",
+    "Ice hockey",
+    "Basketball",
+    "Baseball",
+    "American football"
+  ],
+  [
+    "Which planet is primarily famous for its bright and extensive ring system?",
+    "Saturn",
+    "Mars",
+    "Mercury",
+    "Venus"
+  ],
+  [
+    "Who painted The Starry Night?",
+    "Vincent van Gogh",
+    "Claude Monet",
+    "Pablo Picasso",
+    "Salvador Dalí"
+  ],
+  [
+    "What is the freezing point of pure water at standard pressure in Celsius?",
+    "0 °C",
+    "10 °C",
+    "32 °C",
+    "100 °C"
+  ],
+  [
+    "Which language is predominantly spoken in Argentina?",
+    "Spanish",
+    "Portuguese",
+    "Italian",
+    "French"
+  ],
+  [
+    "Which game series features Link and Princess Zelda?",
+    "The Legend of Zelda",
+    "Final Fantasy",
+    "Super Mario",
+    "Dragon Quest"
+  ],
+  [
+    "What is the smallest prime number?",
+    "2",
+    "0",
+    "1",
+    "3"
+  ],
+  [
+    "What is the capital of New Zealand?",
+    "Wellington",
+    "Auckland",
+    "Christchurch",
+    "Dunedin"
+  ],
+  [
+    "Which animal is a monotreme?",
+    "Platypus",
+    "Kangaroo",
+    "Koala",
+    "Tasmanian devil"
+  ],
+  [
+    "Which chemical element has the symbol Ag?",
+    "Silver",
+    "Gold",
+    "Argon",
+    "Aluminium"
+  ],
+  [
+    "Who was the first human to orbit Earth?",
+    "Yuri Gagarin",
+    "Neil Armstrong",
+    "John Glenn",
+    "Alan Shepard"
+  ],
+  [
+    "Which river flows through Paris?",
+    "Seine",
+    "Rhine",
+    "Thames",
+    "Danube"
+  ],
+  [
+    "What does DNA stand for?",
+    "Deoxyribonucleic acid",
+    "Dinitrogen acid",
+    "Dynamic nucleic acid",
+    "Deoxyribose nitric acid"
+  ],
+  [
+    "Which band released the album Rumours?",
+    "Fleetwood Mac",
+    "Queen",
+    "The Eagles",
+    "Pink Floyd"
+  ],
+  [
+    "Which title character leaves a glass slipper at a ball?",
+    "Cinderella",
+    "Snow White",
+    "Rapunzel",
+    "Sleeping Beauty"
+  ],
+  [
+    "In chess, which piece moves diagonally any unobstructed distance and never moves straight?",
+    "Bishop",
+    "Rook",
+    "Knight",
+    "King"
+  ],
+  [
+    "Which sea separates Greece from western Turkey?",
+    "Aegean Sea",
+    "Adriatic Sea",
+    "Baltic Sea",
+    "North Sea"
+  ],
+  [
+    "Which movie studio created the first Toy Story?",
+    "Pixar",
+    "DreamWorks Animation",
+    "Studio Ghibli",
+    "Illumination"
+  ],
+  [
+    "What is the square root of 144?",
+    "12",
+    "11",
+    "13",
+    "14"
+  ],
+  [
+    "Which continent contains the Sahara Desert?",
+    "Africa",
+    "Asia",
+    "Europe",
+    "South America"
+  ]
+]
