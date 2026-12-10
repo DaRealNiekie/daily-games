@@ -3,10 +3,10 @@ import { mountDash } from './dash.js';
 import { guides } from './game-guide.js';
 import { mountWorldMap } from './world-map.js';
 import { mountBeat } from './beat.js';
-import { mountFilmPlayer } from './film-player.js';
+import { mountFilmPlayer, mountYouTubeClip } from './film-player.js';
 
 const main = document.querySelector('main');
-const featured = ['track-hunt', 'word-of-the-day', 'pokedex-quest'];
+const featured = ['music-flash', 'word-of-the-day', 'pokedex-quest'];
 let catalogue;
 let routeVersion = 0;
 function element(tag, text, className) {
@@ -40,7 +40,7 @@ function hero(title, description, date) {
   if (date) row.append(element('time', formatDate(date), 'date'));
   main.append(row);
 }
-function optionsList(input, values) {
+function optionsList(input, values, limit=8) {
   const list = element('datalist');
   list.id = 'suggestions';
   const searchKey = value => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
@@ -49,7 +49,7 @@ function optionsList(input, values) {
     const query = searchKey(input.value.trim());
     const matches = query ? catalogue.filter(item => item.key.includes(query)) : [];
     matches.sort((a, b) => Number(b.key.startsWith(query)) - Number(a.key.startsWith(query)));
-    list.replaceChildren(...matches.slice(0, 8).map(({value}) => {
+    list.replaceChildren(...matches.slice(0, limit).map(({value}) => {
       const option = element('option');
       option.value = value;
       return option;
@@ -63,7 +63,7 @@ function optionsList(input, values) {
 function card(game, mode, getDate, message) {
   const node = element('article', undefined, 'card');
   if (game.art && mode === 'daily') {
-    const art = element('div', game.art, 'art'); art.setAttribute('aria-hidden', 'true'); node.append(art);
+    const art = element('div', game.art, game.id === 'track-hunt' ? 'art track-hunt-art' : 'art'); art.setAttribute('aria-hidden', 'true'); node.append(art);
   }
   node.append(element('h3', game.title), element('p', game.description));
   const open = async variant => {
@@ -388,17 +388,53 @@ function showRound(run, focus) {
     return;
   }
   const v = run.view;
+  const musicVideo=run.game==='music-flash'&&v.clip?element('div'):null;
   if(v.difficulty)panel.append(element('p',v.difficulty,'muted'));
   if(v.direct&&v.path.length===1)panel.append(element('p','These countries share a border. Enter the destination to finish.','muted'));
   panel.append(element('p', v.prompt, 'clue'));
   if (run.hint) panel.append(element('p', run.hint, 'muted'));
   if (v.cover) panel.append(coverImage(v.cover, run.stage, undefined, v.photoClue));
+  if(v.audioClip){
+    const audio=element('audio');
+    audio.src=v.audioClip.url;
+    audio.preload='auto';
+    const timing=v.audioClip.duration+' s';
+    const play=button('Play '+timing,async()=>{
+      audio.currentTime=0;
+      try{
+        await audio.play();
+        if(!audio.isConnected)audio.pause();
+      }catch{
+        message.textContent='The audio clip could not play. Try again or choose Skip.';
+      }
+    });
+    const playback=element('div',undefined,'controls');
+    audio.onplay=()=>{
+      const observer=new MutationObserver(()=>{
+        if(audio.isConnected)return;
+        audio.pause();
+        observer.disconnect();
+      });
+      observer.observe(main,{childList:true,subtree:true});
+      audio.onpause=()=>observer.disconnect();
+      audio.onended=()=>{
+        observer.disconnect();
+        play.textContent='Replay '+timing;
+      };
+    };
+    playback.append(audio,play);
+    panel.append(element('p','Clip '+v.attempt+' of '+v.total,'muted'),playback);
+  }
   if(run.game==='film-flash'&&v.clip){
     panel.append(element('p','Clip '+v.attempt+' of '+v.total,'muted'));
     mountFilmPlayer(panel,v.clip);
   }
+  if(musicVideo){
+    panel.append(element('p','Clip '+v.attempt+' of '+v.total,'muted'));
+    mountYouTubeClip(panel,v.clip,musicVideo);
+  }
   if(v.clues?.length){
-    const list=element('ol',undefined,'clue-list');
+    const list=element('ol',undefined,run.game==='track-hunt'?'clue-list track-hunt-clues':'clue-list');
     for(const [index,clue] of v.clues.entries()){
       const current=index===v.clues.length-1;
       const item=element('li',undefined,current?'current-clue':undefined);
@@ -466,7 +502,7 @@ function showRound(run, focus) {
     if (run.game === 'word-of-the-day') input.maxLength=5;
     const send = element('button', 'Submit'); send.type = 'submit'; form.append(input, send);
     const suggestions = v.type === 'border' ? v.countries : v.options;
-    if (suggestions) form.append(optionsList(input, suggestions));
+    if (suggestions) form.append(optionsList(input, suggestions, run.game==='film-flash'?suggestions.length:8));
     form.onsubmit = event => { event.preventDefault(); submit({ value: input.value }); };
     if (v.type === 'clue') form.append(button('Skip', () => submit({ kind: 'skip' }), true));
     if (v.undo) form.append(button('Undo', () => submit({ kind: 'undo' }), true));
@@ -494,6 +530,7 @@ function showRound(run, focus) {
   const moves=panel.querySelector('.ladder-scroll');
   if(moves)moves.scrollTop=moves.scrollHeight;
   if(v.type==='dash'||run.mode==='practice')panel.append(replayActions(run,message));
+  if(musicVideo)panel.append(musicVideo);
 }
 async function route() {
   const version = ++routeVersion;

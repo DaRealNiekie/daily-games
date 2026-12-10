@@ -1,43 +1,257 @@
 [
   {
-    "asset": "a1",
-    "title": "Dr. Strangelove",
-    "year": 1964,
-    "aliases": [
-      "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
-      "Doctor Strangelove"
-    ],
+    "asset": "m6",
+    "title": "Batman vs. Teenage Mutant Ninja Turtles",
+    "year": 2019,
+    "aliases": [],
     "lastStart": 65,
-    "source": "https://commons.wikimedia.org/wiki/File:Dr_Strangelove_-_Official_Trailer.webm"
+    "source": "https://commons.wikimedia.org/wiki/File:Batman_Vs._Teenage_Mutant_Ninja_Turtles_%E2%80%93_Official_Trailer_-_Warner_Bros._UK.webm",
+    "credit": "Warner Bros. UK & Ireland",
+    "license": "https://creativecommons.org/licenses/by/3.0",
+    "licenseName": "CC BY 3.0"
   },
   {
-    "asset": "a2",
-    "title": "Night of the Living Dead",
-    "year": 1968,
+    "asset": "legobatman",
+    "title": "LEGO DC Batman: Family Matters",
+    "year": 2019,
     "aliases": [
-      "Night of the Living Dead (1968)"
+      "LEGO Batman Family Matters",
+      "Batman Family Matters"
     ],
     "lastStart": 65,
-    "source": "https://commons.wikimedia.org/wiki/File:Night_Of_The_Living_Dead_(1968)_-_trailer.webm"
+    "source": "https://commons.wikimedia.org/wiki/File:LEGO_DC_Batman-_Family_Matters_-_Official_Trailer_-_Warner_Bros._UK.webm",
+    "credit": "Warner Bros. UK & Ireland",
+    "license": "https://creativecommons.org/licenses/by/3.0",
+    "licenseName": "CC BY 3.0"
   },
   {
-    "asset": "a3",
-    "title": "Exodus",
-    "year": 1960,
+    "asset": "wolverine",
+    "title": "The Wolverine",
+    "year": 2013,
     "aliases": [
-      "Exodus (1960)"
+      "Wolverine"
     ],
     "lastStart": 65,
-    "source": "https://commons.wikimedia.org/wiki/File:Exodus_Theatrical_Trailer_(1960).webm"
+    "source": "https://commons.wikimedia.org/wiki/File:The_Wolverine_Trailer_Exclusive_(2013).webm",
+    "credit": "X-Men Movies",
+    "license": "https://creativecommons.org/licenses/by/3.0",
+    "licenseName": "CC BY 3.0"
   },
   {
-    "asset": "a4",
-    "title": "Grand Hotel",
-    "year": 1932,
+    "asset": "mk2020",
+    "title": "Mortal Kombat Legends: Scorpion's Revenge",
+    "year": 2020,
     "aliases": [
-      "Grand Hotel (1932)"
+      "Mortal Kombat Legends",
+      "Scorpion's Revenge",
+      "Scorpions Revenge",
+      "Mortal Kombat"
     ],
     "lastStart": 65,
-    "source": "https://commons.wikimedia.org/wiki/File:Grand_Hotel_(1932)_-_Trailer.webm"
+    "source": "https://commons.wikimedia.org/wiki/File:MK_Legends_%E2%80%94_Scorpion%27s_Revenge_Trailer.webm",
+    "credit": "Mortal Kombat",
+    "license": "https://creativecommons.org/licenses/by/3.0",
+    "licenseName": "CC BY 3.0"
+  },
+  {
+    "asset": "nowayhome",
+    "title": "Spider-Man: No Way Home",
+    "year": 2021,
+    "aliases": [],
+    "lastStart": 65,
+    "youtube": "JfVOs4VSpmA",
+    "source": "https://www.youtube.com/watch?v=JfVOs4VSpmA"
+  },
+  {
+    "asset": "acrossspiderverse",
+    "title": "Spider-Man: Across the Spider-Verse",
+    "year": 2023,
+    "aliases": [],
+    "lastStart": 65,
+    "youtube": "cqGjhVJWtEg",
+    "source": "https://www.youtube.com/watch?v=cqGjhVJWtEg"
+  },
+  {
+    "asset": "thebatman",
+    "title": "The Batman",
+    "year": 2022,
+    "aliases": [],
+    "lastStart": 65,
+    "youtube": "mqqft2x_Aa4",
+    "source": "https://www.youtube.com/watch?v=mqqft2x_Aa4"
+  },
+  {
+    "asset": "darkknight",
+    "title": "The Dark Knight",
+    "year": 2008,
+    "aliases": [
+      "Dark Knight"
+    ],
+    "lastStart": 65,
+    "youtube": "EXeTwQWrcwY",
+    "source": "https://www.youtube.com/watch?v=EXeTwQWrcwY"
+  },
+  {
+    "asset": "ironman",
+    "title": "Iron Man",
+    "year": 2008,
+    "aliases": [],
+    "lastStart": 65,
+    "youtube": "8ugaeA-nMTc",
+    "source": "https://www.youtube.com/watch?v=8ugaeA-nMTc"
+  },
+  {
+    "asset": "infinitywar",
+    "title": "Avengers: Infinity War",
+    "year": 2018,
+    "aliases": [
+      "Infinity War"
+    ],
+    "lastStart": 65,
+    "youtube": "6ZfuNTqbHE8",
+    "source": "https://www.youtube.com/watch?v=6ZfuNTqbHE8"
+  },
+  {
+    "asset": "endgame",
+    "title": "Avengers: Endgame",
+    "year": 2019,
+    "aliases": [
+      "Endgame"
+    ],
+    "lastStart": 65,
+    "youtube": "TcMBFSGVi1c",
+    "source": "https://www.youtube.com/watch?v=TcMBFSGVi1c"
+  },
+  {
+    "asset": "guardians",
+    "title": "Guardians of the Galaxy",
+    "year": 2014,
+    "aliases": [],
+    "lastStart": 65,
+    "youtube": "d96cjJhvlMA",
+    "source": "https://www.youtube.com/watch?v=d96cjJhvlMA"
+  },
+  {
+    "asset": "hungergames",
+    "title": "The Hunger Games",
+    "year": 2012,
+    "aliases": [
+      "Hunger Games"
+    ],
+    "lastStart": 65,
+    "youtube": "mfmrPu43DF8",
+    "source": "https://www.youtube.com/watch?v=mfmrPu43DF8"
+  },
+  {
+    "asset": "catchingfire",
+    "title": "The Hunger Games: Catching Fire",
+    "year": 2013,
+    "aliases": [
+      "Catching Fire"
+    ],
+    "lastStart": 65,
+    "youtube": "MkvUNfySGQU",
+    "source": "https://www.youtube.com/watch?v=MkvUNfySGQU"
+  },
+  {
+    "asset": "fellowship",
+    "title": "The Lord of the Rings: The Fellowship of the Ring",
+    "year": 2001,
+    "aliases": [
+      "The Fellowship of the Ring",
+      "LOTR Fellowship of the Ring"
+    ],
+    "lastStart": 65,
+    "youtube": "V75dMMIW2B4",
+    "source": "https://www.youtube.com/watch?v=V75dMMIW2B4"
+  },
+  {
+    "asset": "hobbit",
+    "title": "The Hobbit: An Unexpected Journey",
+    "year": 2012,
+    "aliases": [
+      "The Hobbit",
+      "An Unexpected Journey"
+    ],
+    "lastStart": 65,
+    "youtube": "SDnYMbYB-nU",
+    "source": "https://www.youtube.com/watch?v=SDnYMbYB-nU"
+  },
+  {
+    "asset": "potterstone",
+    "title": "Harry Potter and the Philosopher's Stone",
+    "year": 2001,
+    "aliases": [
+      "Harry Potter and the Sorcerer's Stone",
+      "Harry Potter 1"
+    ],
+    "lastStart": 65,
+    "youtube": "l91Km49W9qI",
+    "source": "https://www.youtube.com/watch?v=l91Km49W9qI"
+  },
+  {
+    "asset": "blackpearl",
+    "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+    "year": 2003,
+    "aliases": [
+      "The Curse of the Black Pearl",
+      "Pirates of the Caribbean"
+    ],
+    "lastStart": 65,
+    "youtube": "naQr0uTrH_s",
+    "source": "https://www.youtube.com/watch?v=naQr0uTrH_s"
+  },
+  {
+    "asset": "jurassicworld",
+    "title": "Jurassic World",
+    "year": 2015,
+    "aliases": [],
+    "lastStart": 65,
+    "youtube": "RFinNxS5KN4",
+    "source": "https://www.youtube.com/watch?v=RFinNxS5KN4"
+  },
+  {
+    "asset": "avatar",
+    "title": "Avatar",
+    "year": 2009,
+    "aliases": [],
+    "lastStart": 65,
+    "youtube": "5PSNL1qE6VY",
+    "source": "https://www.youtube.com/watch?v=5PSNL1qE6VY"
+  },
+  {
+    "asset": "sonic",
+    "title": "Sonic the Hedgehog",
+    "year": 2020,
+    "aliases": [
+      "Sonic"
+    ],
+    "lastStart": 65,
+    "youtube": "szby7ZHLnkA",
+    "source": "https://www.youtube.com/watch?v=szby7ZHLnkA"
+  },
+  {
+    "asset": "supermario",
+    "title": "The Super Mario Bros. Movie",
+    "year": 2023,
+    "aliases": [
+      "Super Mario Bros Movie",
+      "Mario Movie"
+    ],
+    "lastStart": 65,
+    "youtube": "TnGl01FkMMo",
+    "source": "https://www.youtube.com/watch?v=TnGl01FkMMo"
+  },
+  {
+    "asset": "minecraft",
+    "title": "A Minecraft Movie",
+    "year": 2025,
+    "aliases": [
+      "Minecraft Movie",
+      "Minecraft"
+    ],
+    "lastStart": 65,
+    "youtube": "wJO_vIDZn-I",
+    "source": "https://www.youtube.com/watch?v=wJO_vIDZn-I"
   }
 ]

@@ -39,7 +39,8 @@ test('Film Flash uses the same fixed start for all four clips and never exceeds 
     assert.deepEqual(view.clip,{url:'/media/film-flash/'+latest.asset,start:65,duration});
     assert.equal(view.attempt,index+1);
     assert.equal(view.clues,undefined);
-    assert.equal(view.options,undefined);
+    assert.deepEqual(new Set(view.options),new Set(film.puzzles.map(puzzle=>puzzle.title)));
+    assert.ok(film.puzzles.every(puzzle=>puzzle.year>2000));
     film.turn(latest,state,{kind:'skip'});
   }
   assert.equal(state.done,true);
@@ -48,6 +49,13 @@ test('Film Flash uses the same fixed start for all four clips and never exceeds 
   film.turn(latest,win,{value:latest.title});
   assert.equal(win.won,true);
   assert.equal(win.sources[0].url,latest.source);
+  const youtubePuzzle=film.puzzles.find(p=>p.youtube&&p.start===65);
+  const youtubeRun=fresh();
+  for(const duration of [.5,2,5,10]){
+    assert.deepEqual(film.setup(youtubePuzzle,youtubeRun).clip,{youtube:youtubePuzzle.youtube,start:65,duration});
+    film.turn(youtubePuzzle,youtubeRun,{kind:'skip'});
+  }
+  assert.equal(youtubeRun.sources[0].url,youtubePuzzle.source);
 });
 test('a valid detour can turn green again and earns the same completion points',()=>{
   const puzzle=['portugal','poland'];

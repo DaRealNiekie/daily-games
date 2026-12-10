@@ -1,0 +1,75 @@
+[
+  {
+    "id": "c74e",
+    "title": "Monkeys Spinning Monkeys",
+    "artist": "Kevin MacLeod",
+    "aliases": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Monkeys_Spinning_Monkeys_by_Kevin_MacLeod.ogg",
+    "credit": "Kevin MacLeod (incompetech.com)",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "licenseName": "CC BY 4.0"
+  },
+  {
+    "id": "8d13",
+    "title": "Symphony No. 5",
+    "artist": "Ludwig van Beethoven",
+    "aliases": [
+      "Beethoven's Fifth",
+      "Beethoven Symphony No. 5",
+      "Symphony 5",
+      "Symphony No 5"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_Symphonie_5_c-moll_-_1._Allegro_con_brio.ogg",
+    "credit": "Fulda Symphonic Orchestra, conducted by Simon Schindler",
+    "license": "https://web.archive.org/web/20070208085151/http://www.eff.org:80/IP/Open_licenses/20010421_eff_oal_1.0.html",
+    "licenseName": "EFF Open Audio License 1.0"
+  },
+  {
+    "id": "a59c",
+    "title": "Eine kleine Nachtmusik",
+    "artist": "Wolfgang Amadeus Mozart",
+    "aliases": [
+      "A Little Night Music",
+      "Serenade No. 13"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Mozart_-_Eine_kleine_Nachtmusik_-_1._Allegro.ogg",
+    "credit": "Advent Chamber Orchestra",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "licenseName": "CC BY-SA 2.0"
+  },
+  {
+    "id": "e308",
+    "title": "The Four Seasons: Spring",
+    "artist": "Antonio Vivaldi",
+    "aliases": [
+      "Spring",
+      "The Four Seasons",
+      "Vivaldi Spring",
+      "La primavera"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_1_Spring_mvt_1_Allegro_-_John_Harrison_violin.oga",
+    "credit": "John Harrison and the Wichita State University Chamber Players",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "licenseName": "CC BY-SA 4.0"
+  },
+  {
+    "id": "4a6f",
+    "title": "Sneaky Snitch",
+    "artist": "Kevin MacLeod",
+    "aliases": [],
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100772",
+    "credit": "Kevin MacLeod (incompetech.com)",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "licenseName": "CC BY 4.0"
+  },
+  {
+    "id": "7b92",
+    "title": "Carefree",
+    "artist": "Kevin MacLeod",
+    "aliases": [],
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037",
+    "credit": "Kevin MacLeod (incompetech.com)",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "licenseName": "CC BY 4.0"
+  }
+]
