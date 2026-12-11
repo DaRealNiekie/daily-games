@@ -7,6 +7,7 @@ import { mountFilmPlayer, mountYouTubeClip } from './film-player.js';
 
 const main = document.querySelector('main');
 const featured = ['music-flash', 'word-of-the-day', 'pokedex-quest'];
+const retainsGuessPosition = game => game === 'word-of-the-day' || game === 'pokedex-quest';
 let catalogue;
 let routeVersion = 0;
 function element(tag, text, className) {
@@ -71,12 +72,13 @@ function card(game, mode, getDate, message) {
     for (const choice of node.querySelectorAll('button')) choice.disabled = true;
     try {
       const run = await api('runs', { game: game.id, date: getDate(), mode, variant });
-      if (route === routeVersion) location.hash = 'run/' + run.id;
+      if (route === routeVersion) {
+        location.hash = (run.mode === 'daily' && (run.done || run.won) ? 'daily-complete/' : 'run/') + run.id;
+      }
     } catch (error) { if (route === routeVersion) message.textContent = error.message; }
     finally { for (const choice of node.querySelectorAll('button')) choice.disabled = false; }
   };
-  node.append(button(mode === 'daily' && game.id!=='border-route' ? game.status : 'Play',
-    () => open(game.id==='border-route'?'easy':'standard')));
+  node.append(button('Play', () => open(game.id==='border-route'?'easy':'standard')));
   if (game.id === 'track-hunt') node.append(button('Daily 5 format', () => open('five'), true));
   if (game.id === 'album-zoom' && mode === 'practice') node.append(button('Track clues', () => open('tracks'), true));
   if (game.id === 'sudoku-sprint') node.append(button('9 × 9', () => open('advanced'), true));
@@ -84,16 +86,10 @@ function card(game, mode, getDate, message) {
 }
 function showCatalogue(mode) {
   const { date, games } = catalogue;
-  const title = { daily: 'The Daily Arcade', practice: 'Practice', archive: 'Puzzle archive' }[mode];
-  const description = { daily: 'A fresh round of games, every day.', practice: 'Play a new round at your own pace.', archive: 'Choose an earlier date and play its challenges.' }[mode];
+  const title = mode === 'practice' ? 'Practice' : 'The Daily Arcade';
+  const description = mode === 'practice' ? 'Play a new round at your own pace.' : 'A fresh round of games, every day.';
   hero(title, description, mode === 'daily' ? date : undefined);
-  let getDate = () => date;
-  if (mode === 'archive') {
-    const previous = new Date(date + 'T00:00:00Z'); previous.setUTCDate(previous.getUTCDate() - 1);
-    const input = element('input'); input.type = 'date'; input.max = previous.toISOString().slice(0, 10); input.value = input.max;
-    const label = element('label', 'Puzzle date '); label.append(input); main.append(label);
-    getDate = () => input.value;
-  }
+  const getDate = () => date;
   const message = status(); main.append(message);
   const sections = new Map();
   if (mode === 'daily') {
@@ -157,8 +153,10 @@ function logs(run) {
     if(ladder)return ladder;
   }
   if(run.game==='pokedex-quest' && run.log.some(item=>item.cells)){
-    const rows=run.log.filter(item=>item.cells).map(item=>[item.guess,...item.cells]);
-    node.append(feedbackTable(['Pokémon','Type','Generation','Region','Height','Weight'],rows));
+    const rows=run.log.filter(item=>item.cells).map(({guess,cells})=>[
+      guess,...(cells.length===5?[...cells.slice(0,2),...cells.slice(3)]:cells)
+    ]);
+    node.append(feedbackTable(['Pokémon','Type','Generation','Height','Weight'],rows));
     for(const legacy of run.log.filter(item=>typeof item==='string'))node.append(element('p',legacy));
     return node;
   }
@@ -194,13 +192,56 @@ function logs(run) {
   node.append(list);
   return node;
 }
+function wordKeyboard(attempts, input, form) {
+  const priority = {absent:1, present:2, exact:3};
+  const labels = {absent:'no match', present:'wrong position', exact:'correct position', unused:'not yet guessed'};
+  const marks = new Map();
+  for (const {guess, marks: feedback} of attempts) {
+    for (const [index, letter] of [...guess].entries()) {
+      const mark = feedback[index];
+      if (priority[mark] > (priority[marks.get(letter)] ?? 0)) marks.set(letter, mark);
+    }
+  }
+  const keyboard = element('div', undefined, 'word-keyboard');
+  keyboard.setAttribute('role', 'group');
+  keyboard.setAttribute('aria-label', 'Word of the Day keyboard');
+  const edit = letter => {
+    const start = input.selectionStart ?? input.value.length;
+    const end = input.selectionEnd ?? start;
+    if (letter && input.value.length - (end - start) >= input.maxLength) return;
+    input.setRangeText(letter, !letter && start === end ? Math.max(0, start - 1) : start, end, 'end');
+  };
+  for (const [index, letters] of ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].entries()) {
+    const row = element('div', undefined, 'word-keyboard-row');
+    if (index === 2) row.append(button('Enter', () => form.requestSubmit(), true));
+    for (const letter of letters) {
+      const mark = marks.get(letter) ?? 'unused';
+      const key = button(letter.toUpperCase(), () => edit(letter));
+      key.className = 'word-key ' + mark;
+      key.title = labels[mark];
+      key.setAttribute('aria-label', letter.toUpperCase() + ', ' + labels[mark]);
+      row.append(key);
+    }
+    if (index === 2) {
+      const backspace = button('⌫', () => edit(''), true);
+      backspace.setAttribute('aria-label', 'Backspace');
+      row.append(backspace);
+    }
+    keyboard.append(row);
+  }
+  return keyboard;
+}
+
+function startPractice(run, repeat = false) {
+  return api('runs', { game: run.game, mode: 'practice', variant: run.variant, previous: run.id, repeat });
+}
 function replayActions(run,message){
   const controls=element('div',undefined,'controls replay');
   const open=async repeat=>{
     const version=routeVersion;
     for(const choice of controls.querySelectorAll('button'))choice.disabled=true;
     try{
-      const next=await api('runs',{game:run.game,mode:'practice',variant:run.variant,previous:run.id,repeat});
+      const next=await startPractice(run,repeat);
       if(version===routeVersion)location.hash='run/'+next.id;
     }catch(error){if(version===routeVersion)message.textContent=error.message;}
     finally{for(const choice of controls.querySelectorAll('button'))choice.disabled=false;}
@@ -245,26 +286,22 @@ function timelineView(v,submit){
 function sudokuView(panel,v,submit,message){
   const grid=element('div',undefined,'tiles sudoku');
   grid.style.gridTemplateColumns='repeat('+v.n+',1fr)';
-  const toggle=element('input');toggle.type='checkbox';
-  const label=element('label',' Pencil marks');label.prepend(toggle);
   const fields=[];
   let selected;
   async function setCell(index,digit){
     if(!Number.isInteger(digit)||digit<0||digit>v.n){
       message.textContent='Enter a digit from 1 to '+v.n+'.';return;
     }
-    const result=await submit({kind:toggle.checked?'note':'cell',index,value:digit},false);
+    const result=await submit({kind:'cell',index,value:digit},false);
     if(!result?.view||!grid.isConnected)return;
     const field=fields[index];
     field.value=result.view.values?.[index]||'';
-    field.placeholder=result.view.notes?.[index]??'';
   }
   for(const [index,clue] of v.clues.entries()){
     const input=element('input');
     fields.push(input);
-    input.readOnly=Boolean(clue);input.inputMode='numeric';input.maxLength=1;
+    input.readOnly=Boolean(clue);input.inputMode='numeric';input.maxLength=1;input.autocomplete='off';
     input.value=v.values?.[index]||clue||'';
-    input.placeholder=v.notes?.[index]??'';
     input.setAttribute('aria-label','Row '+(Math.floor(index/v.n)+1)+', column '+(index%v.n+1)+(clue?', fixed':''));
     if(index%v.n%3===2&&index%v.n!==v.n-1)input.style.borderRightWidth='3px';
     if((Math.floor(index/v.n)+1)%(v.n===6?2:3)===0)input.style.borderBottomWidth='3px';
@@ -290,7 +327,7 @@ function sudokuView(panel,v,submit,message){
   keypad.append(button('Clear cell',()=>use(0),true));
   const controls=element('div',undefined,'controls');
   controls.append(button('Check grid',()=>submit({kind:'check'})),button('Undo',()=>submit({kind:'undo'}),true));
-  panel.append(label,grid,keypad,controls);
+  panel.append(grid,keypad,controls);
 }
 function borderDifficultyPicker(run,message){
   const controls=element('div',undefined,'controls');
@@ -312,7 +349,28 @@ function borderDifficultyPicker(run,message){
   }
   return controls;
 }
-function showRound(run, focus) {
+function showDailyComplete(run) {
+  const panel = element('section', undefined, 'round');
+  const controls = element('div', undefined, 'controls');
+  const message = status();
+  const start = button('Start new game', async () => {
+    const version = routeVersion;
+    start.disabled = true;
+    message.textContent = '';
+    try {
+      const next = await startPractice(run);
+      if (version === routeVersion) location.hash = 'run/' + next.id;
+    } catch (error) {
+      if (version === routeVersion) message.textContent = error.message;
+    } finally { start.disabled = false; }
+  });
+  controls.append(start, link('Show the daily ' + run.title + ' results', '#results/' + run.id, 'button'));
+  panel.append(link('All games', '#today'), element('h1', run.title),
+    element('p', 'You completed the daily ' + run.title + '.'), controls, message);
+  main.replaceChildren(panel);
+  start.focus();
+}
+function showRound(run, focus, resultsOnly = false) {
   main.replaceChildren();
   const panel = element('section', undefined, 'round');
   panel.append(link('All games', '#today'), element('h1', run.title), element('p', formatDate(run.date) + ' · ' + run.mode, 'muted'));
@@ -346,15 +404,22 @@ function showRound(run, focus) {
           toast.remove();
           if(version!==routeVersion)return;
         }
-        if (rerender) showRound(result, Boolean(panel.querySelector('form')));
-        else message.textContent = '';
+        if (rerender) {
+          const keepPosition = retainsGuessPosition(run.game);
+          const position = keepPosition ? {left:window.scrollX, top:window.scrollY, behavior:'instant'} : null;
+          const focusInput = keepPosition
+            ? document.activeElement === panel.querySelector('form input')
+            : Boolean(panel.querySelector('form'));
+          showRound(result, focusInput);
+          if (position) window.scrollTo(position);
+        } else message.textContent = '';
         return result;
       } catch (error) { if (version === routeVersion) message.textContent = error.message; }
       finally { if (rerender) pending = false; }
     });
     return queue;
   }
-  if (run.done) {
+  if (run.done || (resultsOnly && run.won)) {
     panel.append(element('h2', run.won ? 'Challenge complete' : 'Round over'), element('p', 'Score: ' + run.score), element('p', run.reveal ?? ''));
     if(run.view?.type==="border"){
       panel.append(element("p",run.view.path.join(" → "),"route-progress"));
@@ -388,6 +453,7 @@ function showRound(run, focus) {
     return;
   }
   const v = run.view;
+  let keyboard;
   const musicVideo=run.game==='music-flash'&&v.clip?element('div'):null;
   if(v.difficulty)panel.append(element('p',v.difficulty,'muted'));
   if(v.direct&&v.path.length===1)panel.append(element('p','These countries share a border. Enter the destination to finish.','muted'));
@@ -433,7 +499,7 @@ function showRound(run, focus) {
     panel.append(element('p','Clip '+v.attempt+' of '+v.total,'muted'));
     mountYouTubeClip(panel,v.clip,musicVideo);
   }
-  if(v.clues?.length){
+  if(v.type==='clue'&&v.clues?.length){
     const list=element('ol',undefined,run.game==='track-hunt'?'clue-list track-hunt-clues':'clue-list');
     for(const [index,clue] of v.clues.entries()){
       const current=index===v.clues.length-1;
@@ -504,6 +570,7 @@ function showRound(run, focus) {
     const suggestions = v.type === 'border' ? v.countries : v.options;
     if (suggestions) form.append(optionsList(input, suggestions, run.game==='film-flash'?suggestions.length:8));
     form.onsubmit = event => { event.preventDefault(); submit({ value: input.value }); };
+    if (v.type === 'word') keyboard = wordKeyboard(run.log, input, form);
     if (v.type === 'clue') form.append(button('Skip', () => submit({ kind: 'skip' }), true));
     if (v.undo) form.append(button('Undo', () => submit({ kind: 'undo' }), true));
     if (v.near) form.append(button('Submit near miss', () => submit({ kind: 'near', value: input.value }), true));
@@ -524,44 +591,255 @@ function showRound(run, focus) {
       panel.append(keypad);
     }
     panel.append(form);
-    if (focus) {input.focus();if(v.carry!==undefined)input.setSelectionRange(input.value.length,input.value.length);}
+    if (focus) {
+      input.focus(retainsGuessPosition(run.game) ? {preventScroll:true} : undefined);
+      if(v.carry!==undefined)input.setSelectionRange(input.value.length,input.value.length);
+    }
   }
   if(v.type!=='border'&&run.game!=='track-hunt'&&run.game!=='soundtrack-detective')panel.append(logs(run));
+  if(keyboard)panel.append(keyboard);
   const moves=panel.querySelector('.ladder-scroll');
   if(moves)moves.scrollTop=moves.scrollHeight;
   if(v.type==='dash'||run.mode==='practice')panel.append(replayActions(run,message));
   if(musicVideo)panel.append(musicVideo);
 }
+function profileInput(name, label, type, autocomplete) {
+  const field = element('label', label + ' ');
+  const input = element('input');
+  Object.assign(input, {name, type, autocomplete, required:true});
+  field.append(input);
+  return field;
+}
+
+function profileUpdate(message) {
+  let pending = false;
+  return async (endpoint, data) => {
+    if (pending) return;
+    pending = true;
+    const version = routeVersion;
+    message.textContent = '';
+    try {
+      await api(endpoint, data);
+      if (version === routeVersion) await route();
+    } catch (error) {
+      if (version === routeVersion) message.textContent = error.message;
+    } finally { pending = false; }
+  };
+}
+
+function avatarIcon(slot, available) {
+  const icon = element('span', undefined, 'profile-avatar');
+  icon.setAttribute('aria-hidden', 'true');
+  icon.textContent = String(slot);
+  if (available.includes(slot)) {
+    const photo = element('img');
+    photo.alt = '';
+    photo.src = '/avatars/' + slot;
+    photo.onerror = () => { icon.textContent = String(slot); };
+    icon.replaceChildren(photo);
+  }
+  return icon;
+}
+
+function profileHeading(account, avatars) {
+  const heading = element('section', undefined, 'hero profile-heading');
+  heading.append(avatarIcon(account.avatar, avatars), element('h1', account.username));
+  main.append(heading);
+}
+
+function showProfile(profile) {
+  const message = status();
+  const update = profileUpdate(message);
+  if (!profile.account) {
+    hero('Your profile', 'Sign in to compare daily scores with friends.');
+    const form = element('form', undefined, 'profile-auth');
+    form.append(element('h2', 'Sign in'), message);
+    form.append(profileInput('username', 'Username', 'text', 'username'),
+      profileInput('password', 'Password', 'password', 'current-password'));
+    for (const [label, value] of [['Sign in', 'login'], ['Create account', 'register']]) {
+      const submit = element('button', label, value === 'register' ? 'secondary' : undefined);
+      Object.assign(submit, {type:'submit', value});
+      form.append(submit);
+    }
+    form.onsubmit = event => {
+      event.preventDefault();
+      update(event.submitter?.value ?? 'login', Object.fromEntries(new FormData(form)));
+    };
+    main.append(form);
+    return;
+  }
+  profileHeading(profile.account, profile.avatars);
+  const avatarPicker = element('div', undefined, 'avatar-picker');
+  for (let slot = 1; slot <= 10; slot++) {
+    const choice = button('', () => update('profile/avatar', {slot}), true);
+    choice.setAttribute('aria-label', 'Avatar ' + slot);
+    choice.setAttribute('aria-pressed', String(slot === profile.account.avatar));
+    choice.append(avatarIcon(slot, profile.avatars));
+    avatarPicker.append(choice);
+  }
+  main.append(element('h2', 'Choose an avatar'), avatarPicker, message);
+  if (profile.stats.length) {
+    main.append(element('h2', 'Streaks'));
+    for (const entry of profile.stats) main.append(element('p', entry.title + ' · ' + entry.streak + ' days'));
+  }
+  const history = element('section', undefined, 'profile-history');
+  history.append(element('h2', 'Results'));
+  if (!profile.results.length) history.append(element('p', 'Finish a round to see it here.'));
+  else {
+    const table = element('table', undefined, 'feedback-table');
+    const header = table.createTHead().insertRow();
+    for (const label of ['Game', 'Date', 'Mode', 'Score']) {
+      const cell = element('th', label);
+      cell.scope = 'col';
+      header.append(cell);
+    }
+    const rows = table.createTBody();
+    for (const result of profile.results) {
+      const game = element('td');
+      game.append(link(result.title, '#results/' + result.id));
+      rows.insertRow().append(game, element('td', formatDate(result.date)),
+        element('td', result.mode), element('td', String(result.score)));
+    }
+    const wrap = element('div', undefined, 'table-scroll');
+    wrap.append(table);
+    history.append(wrap);
+  }
+  if (profile.pages > 1) {
+    const pages = element('nav', undefined, 'controls');
+    pages.setAttribute('aria-label', 'Result pages');
+    if (profile.page > 1) pages.append(link('Previous', '#profile/' + (profile.page - 1), 'button'));
+    pages.append(element('span', 'Page ' + profile.page + ' of ' + profile.pages));
+    if (profile.page < profile.pages) pages.append(link('Next', '#profile/' + (profile.page + 1), 'button'));
+    history.append(pages);
+  }
+  const signOut = element('div', undefined, 'controls profile-sign-out');
+  signOut.append(button('Sign out', () => update('logout', {}), true));
+  main.append(history, signOut);
+}
+
+function scoreComparison(heading, players) {
+  const section = element('section', undefined, 'friend-comparison');
+  section.append(element('h2', heading));
+  const key = ({game,variant}) => game + '/' + variant;
+  const games = new Map(players.flatMap(player => player.scores.map(score => [key(score), score])));
+  if (!games.size) {
+    section.append(element('p', 'No finished dailies yet.', 'muted'));
+    return section;
+  }
+  const wrap = element('div', undefined, 'table-scroll friend-score-scroll');
+  wrap.tabIndex = 0;
+  wrap.setAttribute('aria-label', heading);
+  const table = element('table', undefined, 'feedback-table friend-scores');
+  const header = table.createTHead().insertRow();
+  for (const label of ['Game', ...players.map(player => player.username)]) {
+    const cell = element('th', label);
+    cell.scope = 'col';
+    header.append(cell);
+  }
+  const rows = table.createTBody();
+  for (const [id, {title, variant}] of [...games].sort((a,b) => a[1].title.localeCompare(b[1].title))) {
+    const row = rows.insertRow();
+    const label = element('th', title + (variant === 'standard' ? '' : ' · ' + variant));
+    label.scope = 'row';
+    row.append(label);
+    for (const player of players) {
+      const score = player.scores.find(result => key(result) === id)?.score;
+      row.append(element('td', score === undefined ? '—' : String(score)));
+    }
+  }
+  wrap.append(table);
+  section.append(wrap);
+  return section;
+}
+
+function showFriends({social, date, avatars}) {
+  hero('Friends', 'Add friends and compare your daily scores.');
+  if (!social) {
+    main.append(link('Sign in to add friends', '#profile', 'button'));
+    return;
+  }
+  const message = status();
+  const update = profileUpdate(message);
+  const request = (username, action) => update('friends', {username, action});
+  const form = element('form', undefined, 'controls');
+  form.append(profileInput('username', 'Friend’s username', 'text', 'off'), element('button', 'Send friend request'));
+  form.onsubmit = event => {
+    event.preventDefault();
+    request(new FormData(form).get('username'), 'request');
+  };
+  main.append(form, message);
+  for (const name of social.incoming) {
+    const row = element('div', undefined, 'controls');
+    row.append(element('span', 'Request from ' + name),
+      button('Accept', () => request(name, 'accept')),
+      button('Decline', () => request(name, 'remove'), true));
+    main.append(row);
+  }
+  for (const name of social.outgoing) {
+    const row = element('div', undefined, 'controls');
+    row.append(element('span', 'Request sent to ' + name), button('Cancel', () => request(name, 'remove'), true));
+    main.append(row);
+  }
+  if (!social.friends.length) {
+    main.append(element('p', 'Add a friend to compare daily scores.'));
+    return;
+  }
+  const cards = element('div', undefined, 'grid friend-cards');
+  for (const friend of social.friends) {
+    const card = element('article', undefined, 'card');
+    card.append(avatarIcon(friend.avatar, avatars), element('h3', friend.username),
+      link('View profile', '#friends/' + encodeURIComponent(friend.username), 'button'),
+      button('Remove friend', () => request(friend.username, 'remove'), true));
+    cards.append(card);
+  }
+  const scoreColumns = (own, field) => [{username:'You',scores:own},
+    ...social.friends.map(friend => ({username:friend.username,scores:friend[field]}))];
+  main.append(cards, scoreComparison('Today vs. friends · ' + formatDate(date), scoreColumns(social.today, 'results')),
+    scoreComparison('Daily high scores', scoreColumns(social.highScores, 'highScores')));
+}
+
+function showFriendProfile({friend, date, avatars}) {
+  profileHeading(friend, avatars);
+  main.append(link('Back to friends', '#friends'),
+    scoreComparison('Today · ' + formatDate(date), [{username:friend.username,scores:friend.results}]),
+    scoreComparison('Daily high scores', [{username:friend.username,scores:friend.highScores}]));
+}
+
 async function route() {
   const version = ++routeVersion;
   main.replaceChildren(element('p', 'Loading…', 'muted'));
   try {
     const path = location.hash.slice(1) || 'today';
-    if (path.startsWith('run/')) {
-      const run = await api('runs/' + path.slice(4));
-      if (version === routeVersion) showRound(run);
+    const runRoute = /^(run|daily-complete|results)\/([a-f0-9-]+)$/.exec(path);
+    if (runRoute) {
+      const [, view, id] = runRoute;
+      const run = await api('runs/' + id);
+      if (version !== routeVersion) return;
+      if (view === 'daily-complete' && run.mode === 'daily' && (run.done || run.won)) showDailyComplete(run);
+      else showRound(run, false, view === 'results');
       return;
     }
-    if (path === 'profile') {
-      const profile = await api('profile');
+    const profileRoute = /^profile(?:\/(\d+))?$/.exec(path);
+    if (profileRoute) {
+      const profile = await api('profile?page=' + (profileRoute[1] ?? '1'));
       if (version !== routeVersion) return;
       main.replaceChildren();
-      hero('Your profile', 'Results and current streaks on this browser.');
-      if (profile.stats.length) {
-        main.append(element('h2', 'Streaks'));
-        for (const entry of profile.stats) main.append(element('p', entry.title + ' · ' + entry.streak + ' days'));
-      }
-      main.append(element('h2', 'Results'));
-      if (!profile.results.length) main.append(element('p', 'Finish a round to see it here.'));
-      for (const result of profile.results) {
-        const row = element('p'); row.append(link(result.title + ' · ' + result.date + ' · ' + result.mode + ' · ' + result.score, '#run/' + result.id)); main.append(row);
-      }
+      showProfile(profile);
+      return;
+    }
+    if (path === 'friends' || path.startsWith('friends/')) {
+      const friend = path === 'friends' ? null : decodeURIComponent(path.slice(8));
+      const data = await api(friend === null ? 'friends' : 'friends/profile?username=' + encodeURIComponent(friend));
+      if (version !== routeVersion) return;
+      main.replaceChildren();
+      if (friend === null) showFriends(data);
+      else showFriendProfile(data);
       return;
     }
     catalogue = await api('catalogue');
     if (version !== routeVersion) return;
     main.replaceChildren();
-    showCatalogue(path === 'practice' || path === 'archive' ? path : 'daily');
+    showCatalogue(path === 'practice' ? 'practice' : 'daily');
   } catch (error) { if (version === routeVersion) main.replaceChildren(element('p', error.message, 'status'), link('All games', '#today')); }
 }
 window.addEventListener('hashchange', route);

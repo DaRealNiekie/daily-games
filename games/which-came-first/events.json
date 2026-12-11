@@ -1,0 +1,151 @@
+{
+  "groups": [
+    {
+      "name": "NASA",
+      "url": "https://science.nasa.gov/deep-space-exploration/",
+      "items": [
+        ["Mariner 2 flies by Venus",1962],
+        ["Mariner 4 flies by Mars",1965],
+        ["Luna 9 makes the first soft landing on the Moon",1966],
+        ["Mariner 9 enters orbit around Mars",1971],
+        ["Pioneer 10 flies by Jupiter",1973],
+        ["Mariner 10 flies by Mercury",1974],
+        ["Viking 1 lands on Mars",1976],
+        ["Pioneer 11 flies by Saturn",1979],
+        ["Voyager 2 flies by Uranus",1986],
+        ["Voyager 2 flies by Neptune",1989],
+        ["Magellan enters orbit around Venus",1990],
+        ["Galileo enters orbit around Jupiter",1995],
+        ["Cassini enters orbit around Saturn",2004],
+        ["Huygens lands on Titan",2005],
+        ["MESSENGER enters orbit around Mercury",2011],
+        ["New Horizons flies by Pluto",2015]
+      ]
+    },
+    {
+      "name": "FIFA",
+      "url": "https://www.fifa.com/es/articles/todos-los-mundiales-de-la-historia-campeones-sedes-y-mejores-jugadores",
+      "items": [
+        ["Uruguay wins its first men's FIFA World Cup",1930],
+        ["Italy wins its first men's FIFA World Cup",1934],
+        ["West Germany wins its first men's FIFA World Cup",1954],
+        ["Brazil wins its first men's FIFA World Cup",1958],
+        ["England wins its first men's FIFA World Cup",1966],
+        ["Brazil wins its third men's FIFA World Cup",1970],
+        ["Argentina wins its first men's FIFA World Cup",1978],
+        ["Argentina wins its second men's FIFA World Cup",1986],
+        ["France wins its first men's FIFA World Cup",1998],
+        ["Brazil wins its fifth men's FIFA World Cup",2002],
+        ["Spain wins its first men's FIFA World Cup",2010],
+        ["France wins its second men's FIFA World Cup",2018],
+        ["Argentina wins its third men's FIFA World Cup",2022]
+      ]
+    },
+    {
+      "name": "IOC",
+      "url": "https://stillmed.olympics.com/media/Document%20Library/Museum/Visit/TOM-Schools/Teaching-Resources/Information-Kit-on-the-Olympic-Games/Information-Kit-on-the-Olympic-Games-EN.pdf#page=70",
+      "items": [
+        ["Athens hosts the first modern Olympics",1896],
+        ["Antwerp hosts the Summer Olympics",1920],
+        ["Amsterdam hosts the Summer Olympics",1928],
+        ["Berlin hosts the Summer Olympics",1936],
+        ["Helsinki hosts the Summer Olympics",1952],
+        ["Tokyo hosts its first Summer Olympics",1964],
+        ["Mexico City hosts the Summer Olympics",1968],
+        ["Munich hosts the Summer Olympics",1972],
+        ["Montreal hosts the Summer Olympics",1976],
+        ["Moscow hosts the Summer Olympics",1980],
+        ["Seoul hosts the Summer Olympics",1988],
+        ["Barcelona hosts the Summer Olympics",1992],
+        ["Atlanta hosts the Summer Olympics",1996],
+        ["Sydney hosts the Summer Olympics",2000],
+        ["Beijing hosts the Summer Olympics",2008]
+      ]
+    },
+    {
+      "name": "Pixar",
+      "url": "https://www.pixar.com/feature-films/",
+      "items": [
+        ["A Bug's Life comes out",1998],
+        ["Toy Story 2 comes out",1999],
+        ["Monsters, Inc. comes out",2001],
+        ["Finding Nemo comes out",2003],
+        ["The Incredibles comes out",2004],
+        ["Cars comes out",2006],
+        ["Ratatouille comes out",2007],
+        ["WALL-E comes out",2008],
+        ["Up comes out",2009],
+        ["Toy Story 3 comes out",2010],
+        ["Brave comes out",2012],
+        ["Monsters University comes out",2013],
+        ["Inside Out comes out",2015],
+        ["Finding Dory comes out",2016],
+        ["Coco comes out",2017],
+        ["Incredibles 2 comes out",2018],
+        ["Toy Story 4 comes out",2019],
+        ["Soul comes out",2020],
+        ["Luca comes out",2021],
+        ["Turning Red comes out",2022],
+        ["Elemental comes out",2023],
+        ["Inside Out 2 comes out",2024]
+      ]
+    },
+    {
+      "name": "Nintendo",
+      "url": "https://www.nintendo.com/au/about/history/",
+      "items": [
+        ["Nintendo 64 launches in Australia",1997],
+        ["Game Boy Advance launches in Australia",2001],
+        ["Nintendo GameCube launches in Australia",2002],
+        ["Nintendo DS launches in Australia",2005],
+        ["Nintendo Wii launches in Australia",2006],
+        ["Nintendo DSi launches in Australia",2009],
+        ["Nintendo 3DS launches in Australia",2011],
+        ["Nintendo Wii U launches in Australia",2012],
+        ["Nintendo 2DS launches in Australia",2013],
+        ["Nintendo launches amiibo in Australia",2014],
+        ["Nintendo Classic Mini NES launches in Australia",2016],
+        ["Nintendo Labo launches in Australia",2018]
+      ]
+    },
+    {
+      "name": "PlayStation",
+      "url": "https://www.playstation.com/en-us/playstation-history/",
+      "items": [
+        ["PlayStation 2 first goes on sale",2000],
+        ["PlayStation Portable first goes on sale",2004],
+        ["PlayStation 3 first goes on sale",2006],
+        ["PlayStation Vita first goes on sale",2011],
+        ["PlayStation 4 first goes on sale",2013],
+        ["PlayStation VR first goes on sale",2016],
+        ["PlayStation 5 first goes on sale",2020]
+      ]
+    },
+    {
+      "name": "Nobel",
+      "url": "https://data.nobelprize.org/",
+      "items": [
+        ["Marie Curie is awarded her first Nobel Prize",1903],
+        ["Albert Einstein's Nobel Prize in Physics (award year)",1921],
+        ["Martin Luther King Jr. is awarded the Nobel Peace Prize",1964],
+        ["Mother Teresa is awarded the Nobel Peace Prize",1979],
+        ["Nelson Mandela is awarded the Nobel Peace Prize",1993],
+        ["Barack Obama is awarded the Nobel Peace Prize",2009],
+        ["Malala Yousafzai is awarded the Nobel Peace Prize",2014],
+        ["Bob Dylan is awarded the Nobel Prize in Literature",2016]
+      ]
+    }
+  ],
+  "rounds": [
+    [[[0,4],[0,9]],[[3,2],[1,7]],[[6,1],[2,2]],[[3,17],[3,16]],[[4,2],[3,10]],[[4,6],[5,2]],[[6,3],[6,4]],[[0,13],[2,13]],[[3,7],[1,11]],[[2,12],[2,10]]],
+    [[[1,9],[1,8]],[[0,1],[2,9]],[[1,12],[3,15]],[[4,8],[4,9]],[[0,15],[5,0]],[[6,6],[5,6]],[[0,8],[0,5]],[[6,5],[1,10]],[[2,8],[1,3]],[[3,19],[3,21]]],
+    [[[2,3],[2,4]],[[0,14],[3,8]],[[4,10],[3,18]],[[5,5],[5,3]],[[2,14],[6,7]],[[0,11],[2,11]],[[1,0],[1,1]],[[6,0],[2,0]],[[3,9],[4,11]],[[4,7],[4,4]]],
+    [[[3,6],[3,5]],[[4,0],[3,12]],[[5,1],[3,3]],[[6,2],[6,3]],[[3,1],[0,10]],[[1,2],[0,2]],[[2,7],[2,5]],[[4,3],[3,11]],[[3,14],[4,5]],[[5,4],[5,5]]],
+    [[[4,1],[4,10]],[[5,4],[3,4]],[[1,6],[6,4]],[[0,3],[0,0]],[[1,5],[0,7]],[[0,6],[2,6]],[[3,0],[3,11]],[[3,13],[4,7]],[[5,2],[3,20]],[[6,7],[6,6]]],
+    [[[5,3],[5,1]],[[6,2],[1,4]],[[0,12],[2,13]],[[1,8],[1,10]],[[2,1],[6,0]],[[3,10],[0,15]],[[4,8],[4,4]],[[0,13],[5,6]],[[1,1],[6,1]],[[0,2],[0,6]]],
+    [[[6,5],[6,7]],[[0,4],[2,6]],[[2,8],[1,6]],[[2,9],[2,7]],[[0,12],[3,7]],[[4,5],[3,0]],[[5,0],[5,2]],[[6,6],[3,5]],[[0,11],[4,3]],[[1,5],[1,4]]],
+    [[[0,10],[0,7]],[[1,7],[3,3]],[[2,14],[3,4]],[[3,6],[3,20]],[[4,2],[0,9]],[[5,4],[3,17]],[[6,1],[6,0]],[[2,5],[0,1]],[[3,21],[1,12]],[[2,1],[2,3]]],
+    [[[1,2],[1,3]],[[2,10],[0,8]],[[4,9],[3,15]],[[4,11],[4,1]],[[5,1],[0,14]],[[3,14],[6,5]],[[0,0],[0,5]],[[1,11],[3,2]],[[2,11],[3,8]],[[3,18],[3,9]]],
+    [[[2,5],[2,4]],[[4,0],[3,1]],[[3,12],[4,6]],[[5,3],[5,6]],[[1,9],[6,4]],[[0,15],[3,19]],[[1,6],[1,5]],[[2,12],[0,14]],[[3,16],[4,8]],[[4,7],[4,11]]]
+  ]
+}

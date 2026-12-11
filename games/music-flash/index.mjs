@@ -9,6 +9,11 @@ const label=track=>track.title+' — '+track.artist;
 const options=tracks.map(label).sort();
 const recordingOptions=recordings.map(label).sort();
 export const musicClipIds=new Set(recordings.map(track=>track.id));
+const startCount=120-clipLengths.at(-1)+1;
+
+export function withMusicStart(track, seed=Math.floor(Math.random()*startCount)) {
+  return {...track,start:seed%startCount};
+}
 
 export default game('Music Flash','Music','Guess the track from a half-second audio clip. Each miss unlocks a longer excerpt.','♫',tracks,
   (track,state)=>{

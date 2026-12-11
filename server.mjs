@@ -1,7 +1,7 @@
 import { createServer } from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
 import { randomUUID, createHash } from 'node:crypto';
-import { mkdirSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { join, extname } from 'node:path';
 import { dailyFive } from './games/track-hunt/index.mjs';
@@ -9,14 +9,26 @@ import { covers, trackClues, linkinPark, albumReveal } from './games/album-zoom/
 import { world, borderLevels } from './games/border-route/index.mjs';
 import { photos } from './games/price-drop/index.mjs';
 import { localTrailerIds, trailerIds } from './games/film-flash/index.mjs';
-import { musicClipIds } from './games/music-flash/index.mjs';
+import { musicClipIds, withMusicStart } from './games/music-flash/index.mjs';
+import { unlimitedPuzzle } from './games/pokedex-quest/index.mjs';
+import { createAccounts } from './lib/accounts.mjs';
 import { serveVideo } from './lib/static-video.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
+const avatarDirectory = join(root, 'public', 'avatars');
+const avatarSlots = Array.from({length:10}, (_, index) => index + 1);
+const avatarTypes = {webp:'image/webp', png:'image/png', jpg:'image/jpeg', jpeg:'image/jpeg'};
+const avatarFile = slot => Object.keys(avatarTypes).map(ext => `avatar-${slot}.${ext}`)
+  .find(name => existsSync(join(avatarDirectory,name)));
+const availableAvatars = () => avatarSlots.filter(avatarFile);
 const games = new Map();
 for (const id of readdirSync(join(root, 'games'))) {
   games.set(id, (await import(pathToFileURL(join(root, 'games', id, 'index.mjs')))).default);
 }
+const dailyDex = games.get('pokedex-quest').puzzles
+  .map(puzzle => ({puzzle, order:createHash('sha256').update(puzzle[0]).digest('hex')}))
+  .sort((a,b) => a.order.localeCompare(b.order))
+  .map(({puzzle}) => puzzle);
 mkdirSync(join(root, 'data'), { recursive: true });
 const db = new DatabaseSync(process.env.ARCADE_DB ?? join(root, 'data', 'arcade.sqlite'));
 db.exec(`
@@ -48,6 +60,7 @@ db.prepare(`
 `).run(JSON.stringify([...trailerIds]));
 db.exec(`DELETE FROM schedule WHERE game='music-flash'
   AND (json_extract(puzzle,'$.firstClip') IS NULL OR json_extract(puzzle,'$.youtube') IS NULL)`);
+const accounts = createAccounts(db, games);
 const getRun = db.prepare('SELECT * FROM runs WHERE id=? AND player=?');
 const dailyRun = db.prepare("SELECT * FROM runs WHERE player=? AND game=? AND date=? AND variant=? AND mode='daily'");
 const dayFormat = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam', year: 'numeric', month: '2-digit', day: '2-digit' });
@@ -103,6 +116,20 @@ const albumPuzzles = { tracks: trackClues, 'linkin-park': linkinPark };
 const getAlbumRotation = db.prepare('SELECT seen FROM album_rotation WHERE player=? AND variant=?');
 const saveAlbumRotation = db.prepare('INSERT INTO album_rotation VALUES(?,?,?) ON CONFLICT(player,variant) DO UPDATE SET seen=excluded.seen');
 const insertRun = db.prepare('INSERT INTO runs VALUES(?,?,?,?,?,?,?,?)');
+const practiceHistory = db.prepare(`
+  SELECT CASE WHEN game='pokedex-quest' THEN json_extract(puzzle,'$[0]')
+    ELSE json_extract(puzzle,'$[0].options') END AS puzzle_key, MAX(rowid) AS last_seen
+  FROM runs WHERE player=? AND game=? AND mode='practice'
+  GROUP BY puzzle_key
+`);
+function nextPracticeRound(player, game, puzzles) {
+  const seen = new Map(practiceHistory.all(player, game).map(row => [row.puzzle_key, row.last_seen]));
+  const key = puzzle => game === 'pokedex-quest' ? puzzle[0] : JSON.stringify(puzzle[0].options);
+  const lastSeen = puzzle => seen.get(key(puzzle)) ?? 0;
+  const oldest = Math.min(...puzzles.map(lastSeen));
+  const available = puzzles.filter(puzzle => lastSeen(puzzle) === oldest);
+  return JSON.stringify(available[Math.floor(Math.random() * available.length)]);
+}
 function nextAlbum(player, variant, puzzles) {
   const key = puzzle => puzzle.id ?? puzzle.title + ' / ' + puzzle.artist;
   const keys = new Set(puzzles.map(key));
@@ -120,11 +147,14 @@ function nextAlbum(player, variant, puzzles) {
 }
 function pickPuzzle(game, id, date, mode, variant = 'standard') {
   const hasBorderLevel = id === 'border-route' && Object.hasOwn(borderLevels, variant);
-  const puzzles = hasBorderLevel ? borderLevels[variant] : game.puzzles;
+  const puzzles = hasBorderLevel ? borderLevels[variant] : id === 'pokedex-quest' && mode !== 'practice' ? dailyDex : game.puzzles;
   const scheduleId = hasBorderLevel ? id + '/' + variant : id;
-  const index = mode === 'practice' ? Math.floor(Math.random() * puzzles.length) : createHash('sha256').update(scheduleId + date).digest().readUInt32LE() % puzzles.length;
-  const dailyAlbumIndex = Math.floor(Date.parse(date) / 86400000) % puzzles.length;
-  const puzzle = JSON.stringify(puzzles[id === 'album-zoom' && mode !== 'practice' ? (dailyAlbumIndex + puzzles.length) % puzzles.length : index]);
+  const hash = mode === 'practice' ? null : createHash('sha256').update(scheduleId + date).digest();
+  const index = hash ? hash.readUInt32LE() % puzzles.length : Math.floor(Math.random() * puzzles.length);
+  const dayIndex = Math.floor(Date.parse(date) / 86400000) % puzzles.length;
+  const rotatesDaily = id === 'album-zoom' || id === 'which-came-first' || id === 'pokedex-quest';
+  const selected = puzzles[rotatesDaily && mode !== 'practice' ? (dayIndex + puzzles.length) % puzzles.length : index];
+  const puzzle = JSON.stringify(id === 'music-flash' ? withMusicStart(selected, hash?.readUInt32LE(4)) : selected);
   if (mode === 'practice') return puzzle;
   db.prepare('INSERT OR IGNORE INTO schedule VALUES(?,?,?,1)').run(scheduleId, date, puzzle);
   return db.prepare('SELECT puzzle FROM schedule WHERE game=? AND date=?').get(scheduleId, date).puzzle;
@@ -132,7 +162,7 @@ function pickPuzzle(game, id, date, mode, variant = 'standard') {
 const publicFiles = new Set(['/', '/style.css', '/app.js', '/media.js', '/dash.js', '/game-guide.js', '/world-map.js', '/beat.js', '/film-player.js']);
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8' };
 const server = createServer(async (req, res) => {
-  const path = new URL(req.url, 'http://localhost').pathname;
+  const { pathname: path, searchParams } = new URL(req.url, 'http://localhost');
   try {
     if (req.method === 'GET' && publicFiles.has(path)) {
       const file = path === '/' ? 'index.html' : path.slice(1);
@@ -172,8 +202,44 @@ const server = createServer(async (req, res) => {
       res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=86400' });
       res.end(JSON.stringify(world)); return;
     }
+    const avatar = /^\/avatars\/(10|[1-9])$/.exec(path);
+    if (req.method === 'GET' && avatar) {
+      const name = avatarFile(avatar[1]);
+      if (!name) return reply(res, {error:'Avatar not found.'}, 404);
+      res.writeHead(200, {'Content-Type':avatarTypes[name.split('.').at(-1)], 'X-Content-Type-Options':'nosniff'});
+      return res.end(readFileSync(join(avatarDirectory,name)));
+    }
     if (!path.startsWith('/api/')) return reply(res, { error: 'Page not found.' }, 404);
-    const player = playerId(req, res);
+    const account = accounts.current(req);
+    const player = account?.id ?? playerId(req, res);
+    if (req.method === 'POST' && ['/api/register', '/api/login', '/api/logout', '/api/friends', '/api/profile/avatar'].includes(path)) {
+      if (req.headers['content-type']?.split(';')[0] !== 'application/json') {
+        return reply(res, {error:'Send a JSON request.'}, 415);
+      }
+      const body = await requestBody(req);
+      if (path === '/api/register' || path === '/api/login') {
+        if (account) return reply(res, {error:'Sign out before switching accounts.'}, 409);
+        return reply(res, await accounts.signIn(req, res, body, path === '/api/register', player));
+      }
+      if (path === '/api/logout') accounts.signOut(req, res);
+      else {
+        if (!account) return reply(res, {error:'Sign in to update your account.'}, 401);
+        if (path === '/api/profile/avatar') accounts.updateAvatar(account, body.slot);
+        else accounts.updateFriend(account, body);
+      }
+      return reply(res, {ok:true});
+    }
+    if (req.method === 'GET' && path === '/api/friends') {
+      const date = today();
+      return reply(res, {date, social:account ? accounts.social(account,date) : null, avatars:availableAvatars()});
+    }
+    if (req.method === 'GET' && path === '/api/friends/profile') {
+      if (!account) return reply(res, {error:'Sign in to see friends’ profiles.'}, 401);
+      const date = today();
+      const friend = accounts.friendProfile(account,searchParams.get('username'),date);
+      if (!friend) return reply(res, {error:'Friend profile not found.'}, 404);
+      return reply(res, {date, friend, avatars:availableAvatars()});
+    }
     if (req.method === 'GET' && path === '/api/catalogue') {
       const date = today();
       const official = db.prepare("SELECT * FROM runs WHERE player=? AND date=? AND mode='daily'").all(player, date);
@@ -185,18 +251,37 @@ const server = createServer(async (req, res) => {
       });
     }
     if (req.method === 'GET' && path === '/api/profile') {
-      const rows = db.prepare('SELECT * FROM runs WHERE player=? ORDER BY date DESC').all(player);
-      const completed = rows.filter(row => { const s = JSON.parse(row.state); return s.done || s.won; });
+      if (!account) return reply(res, {account:null});
+      const date = today();
+      const pageSize = 8;
+      const count = db.prepare(`
+        SELECT COUNT(*) AS total FROM runs WHERE player=?
+        AND (json_extract(state,'$.done') OR json_extract(state,'$.won'))
+      `).get(player).total;
+      const pages = Math.max(1, Math.ceil(count / pageSize));
+      const requestedPage = Number(searchParams.get('page'));
+      const page = Number.isSafeInteger(requestedPage) ? Math.min(pages, Math.max(1, requestedPage)) : 1;
+      const completed = db.prepare(`
+        SELECT id,game,date,mode,json_extract(state,'$.score') AS score FROM runs WHERE player=?
+        AND (json_extract(state,'$.done') OR json_extract(state,'$.won'))
+        ORDER BY date DESC,rowid DESC LIMIT ? OFFSET ?
+      `).all(player, pageSize, (page - 1) * pageSize);
+      const dailyWins = db.prepare(`
+        SELECT DISTINCT game,date FROM runs WHERE player=? AND mode='daily' AND json_extract(state,'$.won')
+      `).all(player);
       const stats = [...games].map(([id, game]) => {
-        const wins = new Set(completed.filter(row => row.mode === 'daily' && row.game === id && JSON.parse(row.state).won).map(row => row.date));
-        const latest = new Date(today() + 'T00:00:00Z');
-        const date = () => latest.toISOString().slice(0, 10);
-        if (!wins.has(date())) latest.setUTCDate(latest.getUTCDate() - 1);
+        const wins = new Set(dailyWins.filter(row => row.game === id).map(row => row.date));
+        const latest = new Date(date + 'T00:00:00Z');
+        const streakDate = () => latest.toISOString().slice(0, 10);
+        if (!wins.has(streakDate())) latest.setUTCDate(latest.getUTCDate() - 1);
         let streak = 0;
-        while (wins.has(date())) { streak++; latest.setUTCDate(latest.getUTCDate() - 1); }
+        while (wins.has(streakDate())) { streak++; latest.setUTCDate(latest.getUTCDate() - 1); }
         return { title: game.title, streak };
       }).filter(s => s.streak > 0);
-      return reply(res, { results: completed.map(publicRun), stats });
+      return reply(res, {
+        results: completed.map(row => ({...row,title:games.get(row.game)?.title ?? row.game})),
+        page, pages, stats, date, account:{username:account.username, avatar:account.avatar}, avatars:availableAvatars()
+      });
     }
     if (req.method === 'POST' && path === '/api/runs') {
       const { game: id, mode = 'daily', date = today(), variant = 'standard', previous, repeat = false } = await requestBody(req);
@@ -214,12 +299,18 @@ const server = createServer(async (req, res) => {
       if (prior) ensureCurrentPuzzle(prior);
       const savedPuzzle = prior?.game === id && prior.variant === variant ? JSON.parse(prior.puzzle) : null;
       const previousPuzzle = id === 'music-flash' && savedPuzzle?.youtube && !savedPuzzle.firstClip ? null : savedPuzzle;
-      const format = p => id === 'track-hunt' && variant === 'five' ? dailyFive(p) : p;
+      const format = p => {
+        if (id === 'track-hunt' && variant === 'five') return dailyFive(p);
+        if (id === 'pokedex-quest') return unlimitedPuzzle(p);
+        return p;
+      };
       const state = JSON.stringify({ done: false, score: id === 'trivia-trap' ? 100 : 0, stage: 0, log: [], variant, mode, started: Date.now() });
-      if (id === 'album-zoom' && mode === 'practice') {
+      if (mode === 'practice' && ['album-zoom', 'which-came-first', 'pokedex-quest'].includes(id)) {
         db.exec('BEGIN IMMEDIATE');
         try {
-          const puzzle = previousPuzzle && repeat ? JSON.stringify(previousPuzzle) : nextAlbum(player, variant, albumPuzzles[variant] ?? game.puzzles);
+          const puzzle = previousPuzzle && repeat ? JSON.stringify(previousPuzzle)
+            : id === 'album-zoom' ? nextAlbum(player, variant, albumPuzzles[variant] ?? game.puzzles)
+            : nextPracticeRound(player, id, game.puzzles);
           insertRun.run(run, player, id, date, mode, variant, puzzle, state);
           db.exec('COMMIT');
         } catch (error) {
@@ -230,11 +321,16 @@ const server = createServer(async (req, res) => {
       }
       let puzzle;
       if (mode === 'practice') {
-        const fingerprint = p => id === 'track-hunt' ? p.tracks[0].youtube : JSON.stringify(p);
+        const fingerprint = p => {
+          if (id === 'track-hunt') return p.tracks[0].youtube;
+          if (id === 'music-flash') return p.youtube ?? p.id;
+          return JSON.stringify(p);
+        };
         const puzzles = id === 'border-route' && Object.hasOwn(borderLevels, variant) ? borderLevels[variant] : game.puzzles;
         const pool = previousPuzzle ? puzzles.filter(p => fingerprint(p) !== fingerprint(previousPuzzle)) : puzzles;
         const eligible = pool.length ? pool : puzzles;
-        puzzle = JSON.stringify(previousPuzzle && repeat ? previousPuzzle : format(eligible[Math.floor(Math.random() * eligible.length)]));
+        const selected = eligible[Math.floor(Math.random() * eligible.length)];
+        puzzle = JSON.stringify(previousPuzzle && repeat ? previousPuzzle : id === 'music-flash' ? withMusicStart(selected) : format(selected));
       } else puzzle = JSON.stringify(format(JSON.parse(pickPuzzle(game, id, date, mode, variant))));
       insertRun.run(run, player, id, date, mode, variant, puzzle, state);
       return reply(res, publicRun(getRun.get(run, player)), 201);
