@@ -117,14 +117,18 @@ const getAlbumRotation = db.prepare('SELECT seen FROM album_rotation WHERE playe
 const saveAlbumRotation = db.prepare('INSERT INTO album_rotation VALUES(?,?,?) ON CONFLICT(player,variant) DO UPDATE SET seen=excluded.seen');
 const insertRun = db.prepare('INSERT INTO runs VALUES(?,?,?,?,?,?,?,?)');
 const practiceHistory = db.prepare(`
-  SELECT CASE WHEN game='pokedex-quest' THEN json_extract(puzzle,'$[0]')
+  SELECT CASE game WHEN 'pokedex-quest' THEN json_extract(puzzle,'$[0]')
+    WHEN 'hit-timeline' THEN puzzle
     ELSE json_extract(puzzle,'$[0].options') END AS puzzle_key, MAX(rowid) AS last_seen
   FROM runs WHERE player=? AND game=? AND mode='practice'
   GROUP BY puzzle_key
 `);
 function nextPracticeRound(player, game, puzzles) {
   const seen = new Map(practiceHistory.all(player, game).map(row => [row.puzzle_key, row.last_seen]));
-  const key = puzzle => game === 'pokedex-quest' ? puzzle[0] : JSON.stringify(puzzle[0].options);
+  const key = puzzle => {
+    if (game === 'pokedex-quest') return puzzle[0];
+    return JSON.stringify(game === 'hit-timeline' ? puzzle : puzzle[0].options);
+  };
   const lastSeen = puzzle => seen.get(key(puzzle)) ?? 0;
   const oldest = Math.min(...puzzles.map(lastSeen));
   const available = puzzles.filter(puzzle => lastSeen(puzzle) === oldest);
@@ -152,7 +156,7 @@ function pickPuzzle(game, id, date, mode, variant = 'standard') {
   const hash = mode === 'practice' ? null : createHash('sha256').update(scheduleId + date).digest();
   const index = hash ? hash.readUInt32LE() % puzzles.length : Math.floor(Math.random() * puzzles.length);
   const dayIndex = Math.floor(Date.parse(date) / 86400000) % puzzles.length;
-  const rotatesDaily = id === 'album-zoom' || id === 'which-came-first' || id === 'pokedex-quest';
+  const rotatesDaily = ['album-zoom', 'which-came-first', 'pokedex-quest', 'hit-timeline'].includes(id);
   const selected = puzzles[rotatesDaily && mode !== 'practice' ? (dayIndex + puzzles.length) % puzzles.length : index];
   const puzzle = JSON.stringify(id === 'music-flash' ? withMusicStart(selected, hash?.readUInt32LE(4)) : selected);
   if (mode === 'practice') return puzzle;
@@ -305,7 +309,7 @@ const server = createServer(async (req, res) => {
         return p;
       };
       const state = JSON.stringify({ done: false, score: id === 'trivia-trap' ? 100 : 0, stage: 0, log: [], variant, mode, started: Date.now() });
-      if (mode === 'practice' && ['album-zoom', 'which-came-first', 'pokedex-quest'].includes(id)) {
+      if (mode === 'practice' && ['album-zoom', 'which-came-first', 'pokedex-quest', 'hit-timeline'].includes(id)) {
         db.exec('BEGIN IMMEDIATE');
         try {
           const puzzle = previousPuzzle && repeat ? JSON.stringify(previousPuzzle)
